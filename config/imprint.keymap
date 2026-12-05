@@ -308,7 +308,7 @@
 // right hand trackball configuration
 &trackball_peripheral_listener {
     input-processors =
-				<&zip_xy_scaler 33 20>,;
+				<&zip_xy_scaler 33 20>,
 				default-curve = "0 0 102 100 10 38 10 100 102 100 5702 406 2271 89 544 355";
 };
 
