@@ -306,21 +306,20 @@
 
 
 // right hand trackball configuration
-&trackball_peripheral_listener {
-    input-processors =
-				<&zip_xy_scaler 33 20>,
-				default-curve = "0 0 102 100 10 38 10 100 102 100 5702 406 2271 89 544 355";
-};
+// &trackball_peripheral_listener {
+//     input-processors =
+//       // activate layer 1 on trackball move and wait 1000ms before deactivating it
+//      <&zip_temp_layer 1 1000>;
+//  };
 
 //left hand trackball configuration
 &trackball_central_listener {
     input-processors =
-				// multiply sensitivity by 1, divide by 32 (0.03125x scrolling),
-        <&zip_xy_scaler 1 32>,
+        // multiply sensitivity by 1, divide by 5 (make it slower for scrolling),
+        <&zip_xy_scaler 1 5>,
         // make this trackball output scrolling events by default instead of cursor movement,
         <&zip_xy_to_scroll_mapper>,
+        <&zip_scroll_scaler 1 8>,
         // invert vertical scrolling so that the view moves in the same direction as the top of the trackball.,
-        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
-        // apply acceleration curve (set via shell: curve set scroll <values>),
-				default-curve = "0 0 102 100 10 38 10 100 102 100 5702 406 2271 89 544 355";
+        <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
 };
