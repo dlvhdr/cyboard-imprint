@@ -305,14 +305,11 @@
 };
 
 
-&zip_scroll_accel {
-    default-curve = "0 0 102 100 10 38 10 100 102 100 5702 406 2271 89 544 355";
-};
-
 // right hand trackball configuration
-
 &trackball_peripheral_listener {
-    input-processors = <&zip_xy_scaler 33 20>, <&zip_pointer_accel>;
+    input-processors =
+				<&zip_xy_scaler 33 20>,;
+				default-curve = "0 0 102 100 10 38 10 100 102 100 5702 406 2271 89 544 355";
 };
 
 //left hand trackball configuration
@@ -325,5 +322,5 @@
         // invert vertical scrolling so that the view moves in the same direction as the top of the trackball.,
         <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
         // apply acceleration curve (set via shell: curve set scroll <values>),
-        <&zip_scroll_accel>;
+				default-curve = "0 0 102 100 10 38 10 100 102 100 5702 406 2271 89 544 355";
 };
